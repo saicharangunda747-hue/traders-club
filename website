@@ -1,0 +1,253 @@
+// Events data (with public image links)
+const events = [
+  {
+    title: "Bulls vs Bears Debate",
+    date: "30 Sept 2025",
+    description: "An epic finance faceoff!",
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Bull_and_bear_statues.jpg"
+  },
+  {
+    title: "Mock Stock",
+    date: "7 Oct 2025",
+    description: "Win fake money, earn real glory!",
+    image: "https://cdn.pixabay.com/photo/2016/11/19/14/00/chart-1837407_960_720.jpg"
+  }
+];
+
+// Members data (with profile pics)
+const members = [
+  { name: "Ayan", role: "President", image: "https://randomuser.me/api/portraits/men/32.jpg" },
+  { name: "Riya", role: "Head Analyst", image: "https://randomuser.me/api/portraits/women/44.jpg" }
+];
+
+// Render Events
+if (document.getElementById("events-list")) {
+  document.getElementById("events-list").innerHTML =
+    events.map(ev => `
+      <li class="event-card">
+        <img src="${ev.image}" alt="${ev.title}">
+        <div>
+          <h3>${ev.title}</h3>
+          <p><strong>${ev.date}</strong></p>
+          <p>${ev.description}</p>
+        </div>
+      </li>
+    `).join('');
+}
+
+// Render Members
+if (document.getElementById("members-list")) {
+  document.getElementById("members-list").innerHTML =
+    members.map(m => `
+      <li class="member-card">
+        <img src="${m.image}" alt="${m.name}">
+        <div>
+          <h3>${m.name}</h3>
+          <p>${m.role}</p>
+        </div>
+      </li>
+    `).join('');
+}
+
+// Render Latest Events on homepage
+if (document.getElementById("latest-events")) {
+  document.getElementById("latest-events").innerHTML =
+    events.slice(0, 2).map(ev => `
+      <li class="event-card">
+        <img src="${ev.image}" alt="${ev.title}">
+        <div>
+          <h3>${ev.title}</h3>
+          <p><strong>${ev.date}</strong></p>
+          <p>${ev.description}</p>
+        </div>
+      </li>
+    `).join('');
+}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Events - Traders@BPHC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Traders@BPHC Logo" class="club-logo">
+    <h1>Traders@BPHC</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>📅 Upcoming Events</h2>
+    <ul id="events-list"></ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Traders@BPHC</p>
+  </footer>
+</body>
+</html>
+/* General styles */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  color: #fff;
+  background: url('https://images.unsplash.com/photo-1605902711622-cfb43c4437d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 1.5rem 1rem 1rem 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 24px rgba(255, 215, 0, 0.08);
+  border-bottom: 2px solid gold;
+}
+
+.club-logo {
+  width: 180px;
+  height: auto;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 10px gold);
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.7rem;
+  margin: 0.5rem 0;
+  color: gold;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px #222, 0 0 10px gold;
+}
+
+nav {
+  margin-top: 0.5rem;
+}
+
+nav a {
+  margin: 0 1.2rem;
+  text-decoration: none;
+  color: #ffd700;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #ff8800 0%, #ffd700 100%);
+  box-shadow: 0 2px 8px #ff8800;
+}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - Traders@BPHC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Traders@BPHC Logo" class="club-logo">
+    <h1>Traders@BPHC</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>👨‍👩‍👧‍👦 Meet Our Team</h2>
+    <ul id="members-list"></ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Traders@BPHC</p>
+  </footer>
+</body>
+</html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Traders@BPHC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Traders@BPHC Logo" class="club-logo">
+    <h1>Traders@BPHC</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Welcome, Bulls and Bears 🐂🐻</h2>
+      <p>Join the most fun (and funny) finance club on campus.  
+         We love charts, memes, and caffeine ☕📈.</p>
+    </section>
+
+    <section>
+      <h2>✨ Latest Events</h2>
+      <ul id="latest-events"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Traders@BPHC</p>
+  </footer>
+</body>
+</html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact - Traders@BPHC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Traders@BPHC Logo" class="club-logo">
+    <h1>Traders@BPHC</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>📩 Contact Us</h2>
+    <p>Email: traders@bphc.edu</p>
+    <p>Instagram: <a href="#">@traders_bphc</a></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Traders@BPHC</p>
+  </footer>
+</body>
+</html>
